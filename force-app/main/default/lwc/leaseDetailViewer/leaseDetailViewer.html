@@ -1,0 +1,38 @@
+<template>
+    <lightning-card title="Lease Details" icon-name="utility:home">
+        <div class="slds-p-around_medium">
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading lease details">
+                </lightning-spinner>
+            </template>
+
+            <template if:true={hasLease}>
+                <div class="slds-box">
+
+                    <p><strong>Lease Number:</strong> {lease.data.Name}</p>
+                    <p><strong>Unit Number:</strong> {lease.data.Unit_Number__c}</p>
+                    <p><strong>Start Date:</strong> {lease.data.Start_Date__c}</p>
+                    <p><strong>End Date:</strong> {lease.data.End_Date__c}</p>
+                    <p><strong>Monthly Rent:</strong> {lease.data.Monthly_Rent__c}</p>
+                    <p><strong>Total Paid:</strong> {lease.data.Total_Paid__c}</p>
+                    <p><strong>Lease Status:</strong> {lease.data.Lease_Status__c}</p>
+
+                </div>
+            </template>
+
+            <template if:true={errorMessage}>
+                <p class="slds-text-color_error">{errorMessage}</p>
+            </template>
+
+            <template if:false={isLoading}>
+                <template if:false={hasLease}>
+                    <template if:false={errorMessage}>
+                        <p>No lease details available.</p>
+                    </template>
+                </template>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

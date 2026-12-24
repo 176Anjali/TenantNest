@@ -1,0 +1,94 @@
+
+<template>
+    <lightning-card title="Tenant Portal" icon-name="standard:home">
+
+        <div class="slds-p-around_medium">
+
+            <!-- Lease Details -->
+            <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+                My Lease Details
+            </h2>
+
+            <template if:true={hasLeases}>
+                <template for:each={leases.data} for:item="lease">
+                    <div key={lease.Id}
+                         class="slds-box slds-m-bottom_medium">
+
+                        <p><strong>Lease Number:</strong> {lease.Name}</p>
+                        <p><strong>Unit Number:</strong> {lease.Unit_Number__c}</p>
+                        <p><strong>Start Date:</strong> {lease.Start_Date__c}</p>
+                        <p><strong>End Date:</strong> {lease.End_Date__c}</p>
+                        <p><strong>Monthly Rent:</strong> 
+                            <lightning-formatted-number
+                                value={lease.Monthly_Rent__c}
+                                format-style="currency">
+                            </lightning-formatted-number>
+                        </p>
+                        <p><strong>Total Paid:</strong>
+                            <lightning-formatted-number
+                                value={lease.Total_Paid__c}
+                                format-style="currency">
+                            </lightning-formatted-number>
+                        </p>
+                        <p><strong>Lease Status:</strong> {lease.Lease_Status__c}</p>
+
+                    </div>
+                </template>
+            </template>
+
+            <template if:false={hasLeases}>
+                <p>No lease records found.</p>
+            </template>
+
+            <template if:true={leaseError}>
+                <p class="slds-text-color_error">
+                    Unable to load lease details.
+                </p>
+            </template>
+
+            <hr class="slds-m-vertical_medium"/>
+
+            <!-- Payment History -->
+            <h2 class="slds-text-heading_medium slds-m-vertical_medium">
+                Payment History
+            </h2>
+
+            <template if:true={hasPayments}>
+                <template for:each={payments.data} for:item="payment">
+                    <div key={payment.Id}
+                         class="slds-box slds-m-bottom_small">
+
+                        <p><strong>Payment:</strong> {payment.Name}</p>
+                        <p><strong>Amount Due:</strong>
+                            <lightning-formatted-number
+                                value={payment.Amount_Due__c}
+                                format-style="currency">
+                            </lightning-formatted-number>
+                        </p>
+                        <p><strong>Amount Paid:</strong>
+                            <lightning-formatted-number
+                                value={payment.Amount_Paid__c}
+                                format-style="currency">
+                            </lightning-formatted-number>
+                        </p>
+                        <p><strong>Due Date:</strong> {payment.Due_Date__c}</p>
+                        <p><strong>Paid Date:</strong> {payment.Paid_Date__c}</p>
+                        <p><strong>Status:</strong> {payment.Status__c}</p>
+
+                    </div>
+                </template>
+            </template>
+
+            <template if:false={hasPayments}>
+                <p>No payment history found.</p>
+            </template>
+
+            <template if:true={paymentError}>
+                <p class="slds-text-color_error">
+                    Unable to load payment history.
+                </p>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
